@@ -1,7 +1,13 @@
 import { IUser } from "@/types/user.type";
 import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 
-const userSchema = new mongoose.Schema<IUser>({
+
+export interface IUserDocument extends Omit<IUser, '_id'>, mongoose.Document {
+    comparePassword(password: string): boolean;
+}
+
+const userSchema = new mongoose.Schema<IUserDocument>({
     name: {
         type: String,
         trim: true,
@@ -14,15 +20,28 @@ const userSchema = new mongoose.Schema<IUser>({
     },
     password: {
         type: String,
-        required: [true, "Password is required"]
+        required: [true, "Password is required"],
+        minlength: [8, "Minimum 8 charcters required"]
     },
     number: {
         type: String,
-        required: [true, "Number is required"]
+        minlength: [10, "min 10 charcter required"],
+        maxlength: [10, "max 10 character required"]
+
     }
 }, {
     timestamps: true
 });
 
 
-export const User = mongoose.model("User", userSchema);
+userSchema.pre("save", function (): void {
+    if (!this.isModified("password")) return;
+    this.password = bcrypt.hashSync(this.password, 10);
+})
+
+userSchema.methods.comparePassword = function (password: string): boolean {
+    return bcrypt.compareSync(password, this.password);
+}
+
+
+export const userModel = mongoose.model("User", userSchema);
