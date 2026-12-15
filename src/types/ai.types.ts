@@ -1,0 +1,24 @@
+export interface GenerateSummaryBody {
+    experienceLevel: string,
+    skills: string[];
+    jobTitle: string
+}
+
+export interface GenerateSkillBody {
+    experienceLevel: string,
+    jobTitle: string
+}
+
+
+export interface GenerateProjectDescriptionBody {
+    experienceLevel: string;
+    jobTitle: string;
+    techStack:string[];
+}
+
+export interface GenerateExperienceDescriptionBody {
+    experienceLevel: string;
+    jobRole: string;
+    techStack:string[];
+    yearsOfExperience: number;
+}

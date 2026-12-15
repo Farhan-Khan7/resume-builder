@@ -1,7 +1,7 @@
 import { IResume } from "@/types/resume.types";
 import mongoose from "mongoose";
 
-const ResumeSchema = new mongoose.Schema<IResume>({
+export const ResumeSchema = new mongoose.Schema<IResume>({
     user_id: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
